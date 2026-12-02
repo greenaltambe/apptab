@@ -1,6 +1,6 @@
 {
   "name": "apptab",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "A gnome extension for tabbing applications...",
   "type": "module",
   "private": true,
