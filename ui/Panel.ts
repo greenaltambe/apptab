@@ -102,14 +102,14 @@ export default class Panel extends St.BoxLayout {
       "focus-next-window",
       this._settings,
       Meta.KeyBindingFlags.NONE,
-      Shell.ActionMode.NORMAL,
+      Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
       () => this._focusNextWindow(),
     );
     Main.wm.addKeybinding(
       "focus-previous-window",
       this._settings,
       Meta.KeyBindingFlags.NONE,
-      Shell.ActionMode.NORMAL,
+      Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
       () => this._focusPreviousWindow(),
     );
 
@@ -118,14 +118,14 @@ export default class Panel extends St.BoxLayout {
       "move-position-to-left",
       this._settings,
       Meta.KeyBindingFlags.NONE,
-      Shell.ActionMode.NORMAL,
+      Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
       () => this._moveWindowPosition(-1),
     );
     Main.wm.addKeybinding(
       "move-position-to-right",
       this._settings,
       Meta.KeyBindingFlags.NONE,
-      Shell.ActionMode.NORMAL,
+      Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
       () => this._moveWindowPosition(1),
     );
   }

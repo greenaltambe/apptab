@@ -37,8 +37,20 @@ export default class WorkspaceBar extends PanelMenu.Button {
     this.add_child(this._box);
 
     // Add the workspace bar to the top of the screen
-    global.workspaceManager.connectObject("active-workspace-changed", () =>
-      this._redrawWorkspaceIndicators(),
+    global.workspaceManager.connectObject(
+      "active-workspace-changed",
+      () => this._redrawWorkspaceIndicators(),
+      "workspace-added",
+      () => this._redrawWorkspaceIndicators(),
+      "workspace-removed",
+      () => this._redrawWorkspaceIndicators(),
+      this,
+    );
+
+    // A new window can add a (dynamic) workspace, so rebuild the indicators
+    global.display.connectObject(
+      "window-created",
+      () => this._redrawWorkspaceIndicators(),
       this,
     );
 
@@ -46,10 +58,10 @@ export default class WorkspaceBar extends PanelMenu.Button {
 
     for (let i = 0; i < 9; i++) {
       Main.wm.addKeybinding(
-        `switch-to-workspace-${i + 1}`,
+        `apptab-switch-to-workspace-${i + 1}`,
         this._settings,
         Meta.KeyBindingFlags.NONE,
-        Shell.ActionMode.NORMAL,
+        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
         () => {
           this._switchToWorkspace(i);
         },
@@ -58,10 +70,10 @@ export default class WorkspaceBar extends PanelMenu.Button {
 
     for (let i = 0; i < 9; i++) {
       Main.wm.addKeybinding(
-        `move-to-workspace-${i + 1}`,
+        `apptab-move-to-workspace-${i + 1}`,
         this._settings,
         Meta.KeyBindingFlags.NONE,
-        Shell.ActionMode.NORMAL,
+        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
         () => this._moveToWorkspace(i),
       );
     }
@@ -112,11 +124,11 @@ export default class WorkspaceBar extends PanelMenu.Button {
 
     // Remove the KeyBindings
     for (let i = 0; i < 9; i++) {
-      Main.wm.removeKeybinding(`switch-to-workspace-${i + 1}`);
+      Main.wm.removeKeybinding(`apptab-switch-to-workspace-${i + 1}`);
     }
 
     for (let i = 0; i < 9; i++) {
-      Main.wm.removeKeybinding(`move-to-workspace-${i + 1}`);
+      Main.wm.removeKeybinding(`apptab-move-to-workspace-${i + 1}`);
     }
   }
 }
