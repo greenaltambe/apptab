@@ -7,15 +7,14 @@
     "strict": true,
     "skipLibCheck": true,
     "target": "ES2023",
-    "lib": [
-      "ES2023"
-    ],
+    "lib": ["ES2023"],
   },
-  "include": [
-    "ambient.d.ts",
-  ],
+  "include": ["ambient.d.ts"],
   "files": [
     "extension.ts",
-    "prefs.ts"
+    "prefs.ts",
+    "ui/WindowButton.ts",
+    "ui/Panel.ts",
+    "utils/DragMonitor.ts",
   ],
 }

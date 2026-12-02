@@ -4,5 +4,5 @@
   "uuid": "apptab@greenaltambe@github.com",
   "url": "https://github.com/greenaltambe/apptab",
   "settings-schema": "org.gnome.shell.extensions.apptab",
-  "shell-version": ["50"]
+  "shell-version": ["50", "51"]
 }
