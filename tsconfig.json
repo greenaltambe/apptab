@@ -16,5 +16,7 @@
     "ui/WindowButton.ts",
     "ui/Panel.ts",
     "utils/DragMonitor.ts",
+    "ui/WorkspaceBar.ts",
+    "utils/ShortcutOverride.ts",
   ],
 }

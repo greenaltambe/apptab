@@ -28,5 +28,13 @@
            <default><![CDATA[['<Super><Shift>j']]]></default>
             <summary>Keybinding to move the window to the left.</summary>
        </key>
+       <key name="switch-to-workspace-by-super-number" type="b">
+           <default>true</default>
+           <summary>Switch to workspace by pressing Super + number.</summary>
+         </key>
+        <key name="switch-workspace-by-super-shift-number" type="b">
+           <default>true</default>
+           <summary>Switch the workspace of active window by pressing Super + Shift + number.</summary>
+         </key>
     </schema>
 </schemalist>

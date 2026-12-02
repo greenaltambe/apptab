@@ -74,6 +74,20 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
       title: _("Move to right"),
     });
 
+    const switchToWorkspaceBySuperNumber = new Adw.SwitchRow({
+      title: _("Switch to workspace by pressing Super + number"),
+      subtitle: _(
+        "Enable this option to switch to workspace by pressing Super + number.",
+      ),
+    });
+
+    const switchWorkspaceBySuperShiftNumber = new Adw.SwitchRow({
+      title: _("Switch the workspace of active window by pressing Super + Shift + number"),
+      subtitle: _(
+        "Enable this option to switch the workspace of active window by pressing Super + Shift + number.",
+      ),
+    });
+
     // Add the settings and groups to the window
     generalGroup.add(panelHeight);
     generalGroup.add(showAllWindows);
@@ -82,6 +96,8 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
     behaviorGroup.add(focusPreviousWindow);
     behaviorGroup.add(movePositionToLeft);
     behaviorGroup.add(movePositionToRight);
+    behaviorGroup.add(switchToWorkspaceBySuperNumber);
+    behaviorGroup.add(switchWorkspaceBySuperShiftNumber);
 
     page.add(generalGroup);
     page.add(behaviorGroup);
@@ -99,6 +115,14 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
       showAllWindows,
       "active",
       Gio.SettingsBindFlags.DEFAULT,
+    );
+
+    switchToWorkspaceBySuperNumber.active = this._settings!.get_boolean(
+      "switch-to-workspace-by-super-number",
+    );
+
+    switchWorkspaceBySuperShiftNumber.active = this._settings!.get_boolean(
+      "switch-workspace-by-super-shift-number",
     );
 
     focusNextWindow.text =
@@ -131,6 +155,20 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
       this._settings!.set_strv("move-position-to-right", [
         movePositionToRight.text,
       ]);
+    });
+
+    switchToWorkspaceBySuperNumber.connect("notify::active", () => {
+      this._settings!.set_boolean(
+        "switch-to-workspace-by-super-number",
+        switchToWorkspaceBySuperNumber.active,
+      );
+    });
+
+    switchWorkspaceBySuperShiftNumber.connect("notify::active", () => {
+      this._settings!.set_boolean(
+        "switch-workspace-by-super-shift-number",
+        switchWorkspaceBySuperShiftNumber.active,
+      );
     });
 
     return Promise.resolve();
