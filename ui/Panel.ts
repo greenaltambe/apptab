@@ -6,6 +6,7 @@ import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import St from "gi://St";
 import GObject from "gi://GObject";
 import WindowButton from "./WindowButton.js";
+import { DragMonitor } from "../utils/DragMonitor.js";
 
 // This class will be the panel that will appear at the bottom or top of the screen
 // TODO() : Add settings to control the panel position, right now it will be at the bottom of screen
@@ -16,11 +17,13 @@ export default class Panel extends St.BoxLayout {
 
   private _isAnimatingToVisible: boolean | null = null;
   private _settings: Gio.Settings; // this part has access to the gnome settings, the settings instance is passed down to this class
+  private _dragMonitor = new DragMonitor();
   private _watched = new Set<Meta.Window>(); // windows we already listen to for "unmanaged"
   private _windows: (Meta.Window | null)[]; // this will be the list of windows that will be displayed in the panel
 
   // method that will be called when extension is disabled or removed
   override destroy(): void {
+    this._dragMonitor.destroy();
     super.destroy();
     Main.wm.removeKeybinding("focus-next-window");
     Main.wm.removeKeybinding("focus-previous-window");

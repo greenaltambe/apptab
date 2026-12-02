@@ -95,4 +95,8 @@ export default class WindowButton extends St.Button {
     // checked is the Shell's "selected" look for panel buttons
     this.checked = this._window.has_focus();
   }
+
+  get window(): Meta.Window {
+    return this._window;
+  }
 }
