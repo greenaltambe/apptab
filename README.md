@@ -10,36 +10,16 @@ Tested on **GNOME 50**.
 
 - **Window overview:** Displays a panel at the bottom of the screen containing all windows in the current workspace, with an option to show windows from all workspaces.
 - **Click to focus:** Click a window's tab in the panel to bring that window into focus.
+- **Drag to focus:** Drag a file, text or anything else over a window's tab and hold it there for half a second to bring that window into focus, so you can drop the content into it.
+- **Workspace bar:** Replaces the Activities button in the top bar with numbered workspace buttons. Click one to switch to that workspace.
 - **Keyboard shortcuts:** Quickly switch between windows and move windows around using keyboard shortcuts.
+- **Workspace shortcuts:** `Super + 1-9` switches to a workspace and `Super + Shift + 1-9` moves the focused window to it.
 
-## Recommended Extensions and Configuration
+## Workspace Shortcuts
 
-I recommend using App Tab alongside the [Space Bar](https://extensions.gnome.org/extension/5090/space-bar/) GNOME extension. Space Bar makes it easier to switch between workspaces and move windows across workspaces using keyboard shortcuts.
+GNOME already uses `Super + 1-9` to launch or switch to the apps in the dash, and `Super + Shift + 1-9` for moving windows. While App Tab is enabled it clears those GNOME shortcuts so its own workspace shortcuts work, and it puts them back when the extension is disabled.
 
-### Fixing Workspace Switching Shortcuts
-
-You may encounter an issue where pressing `Super + 1`, `Super + 2`, and so on launches or switches to applications instead of changing workspaces.
-
-To fix this, disable the conflicting GNOME Shell application-switching shortcuts:
-
-1. Open **Dconf Editor**.
-2. Navigate to `org.gnome.shell.keybindings`.
-3. Find the key named `switch-to-application-1`.
-4. Change its value from:
-
-   ```text
-   ['<Super>1']
-   ```
-
-   to:
-
-   ```text
-   []
-   ```
-
-5. Repeat this for the other `switch-to-application-*` keys that conflict with your workspace shortcuts.
-
-This frees the `Super + number` shortcuts for workspace switching, provided they are configured by Space Bar or another extension.
+If you changed any of these shortcuts yourself, App Tab restores them to your values.
 
 ## Build and Install
 
