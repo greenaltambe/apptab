@@ -21,9 +21,27 @@ GNOME already uses `Super + 1-9` to launch or switch to the apps in the dash, an
 
 If you changed any of these shortcuts yourself, App Tab restores them to your values.
 
-## Build and Install
+## Install
 
-### Prerequisites
+### From a release
+
+1. Download `apptab.zip` from the [Releases](https://github.com/greenaltambe/apptab/releases) page.
+2. Install it:
+
+   ```sh
+   gnome-extensions install --force apptab.zip
+   ```
+
+3. Log out and log back in (on X11 you can press `Alt + F2`, type `r` and press Enter instead).
+4. Enable it:
+
+   ```sh
+   gnome-extensions enable apptab@greenaltambe@github.com
+   ```
+
+### From source
+
+#### Prerequisites
 
 Make sure the following tools are installed:
 
@@ -31,7 +49,7 @@ Make sure the following tools are installed:
 - `zip`
 - `glib-compile-schemas`
 
-### Install the Extension
+#### Install the Extension
 
 Run the following command from the project directory:
 
@@ -49,7 +67,7 @@ gnome-extensions enable apptab@greenaltambe@github.com
 
 **Note for Wayland users:** After making code changes, log out of your GNOME session and log back in to load the updated extension code.
 
-### Other Make Targets
+#### Other Make Targets
 
 | Command        | Description                                                                |
 | -------------- | -------------------------------------------------------------------------- |
