@@ -37,30 +37,52 @@ export default class WorkspaceBar extends PanelMenu.Button {
     this.add_child(this._box);
 
     // Add the workspace bar to the top of the screen
-
-    global.workspaceManager.connectObject(
-      "active-workspace-changed",
-      () => this._redrawWorkspaceIndicators()
+    global.workspaceManager.connectObject("active-workspace-changed", () =>
+      this._redrawWorkspaceIndicators(),
+      this,
     );
 
     Main.panel.addToStatusArea(this.uuid, this, 0, "left");
-//
-//     for (let i = 0; i < 9; i++) {
-//       Main.wm.addKeybinding(
-//         `switch-to-workspace-${i + 1}`,
-//         this._settings,
-//         Meta.KeyBindingFlags.NONE,
-//         Shell.ActionMode.NORMAL,
-//         () => {
-//           this._switchToWorkspace(i);
-//         }
-//       );
-//     }
+
+    for (let i = 0; i < 9; i++) {
+      Main.wm.addKeybinding(
+        `switch-to-workspace-${i + 1}`,
+        this._settings,
+        Meta.KeyBindingFlags.NONE,
+        Shell.ActionMode.NORMAL,
+        () => {
+          this._switchToWorkspace(i);
+        },
+      );
+    }
+
+    for (let i = 0; i < 9; i++) {
+      Main.wm.addKeybinding(
+        `move-to-workspace-${i + 1}`,
+        this._settings,
+        Meta.KeyBindingFlags.NONE,
+        Shell.ActionMode.NORMAL,
+        () => this._moveToWorkspace(i),
+      );
+    }
+  }
+
+  private _moveToWorkspace(workspaceIndex: number) {
+    const workspace =
+      global.workspaceManager.get_workspace_by_index(workspaceIndex);
+    const window = global.display.get_focus_window();
+    if (window && workspace) {
+      window.change_workspace(workspace);
+      workspace.activate(global.get_current_time());
+    }
   }
 
   private _switchToWorkspace(workspaceIndex: number) {
-    const workspace = global.workspaceManager.get_workspace_by_index(workspaceIndex);
-    if (global.workspaceManager.get_active_workspace_index() === workspaceIndex) {
+    const workspace =
+      global.workspaceManager.get_workspace_by_index(workspaceIndex);
+    if (
+      global.workspaceManager.get_active_workspace_index() === workspaceIndex
+    ) {
       // toggle the overview if the workspace is already active
       Main.overview.toggle();
     }
@@ -88,10 +110,14 @@ export default class WorkspaceBar extends PanelMenu.Button {
       activities.show();
     }
 
-    // // Remove the KeyBindings
-    // for (let i = 0; i < 9; i++) {
-    //   Main.wm.removeKeybinding(`switch-to-workspace-${i + 1}`);
-    // }
+    // Remove the KeyBindings
+    for (let i = 0; i < 9; i++) {
+      Main.wm.removeKeybinding(`switch-to-workspace-${i + 1}`);
+    }
+
+    for (let i = 0; i < 9; i++) {
+      Main.wm.removeKeybinding(`move-to-workspace-${i + 1}`);
+    }
   }
 }
 
@@ -111,7 +137,10 @@ class WorkspaceIndicator extends St.Button {
 
     this._workspaceNumber = workspaceNumber;
 
-    if (this._workspaceNumber === global.workspaceManager.get_active_workspace_index()) {
+    if (
+      this._workspaceNumber ===
+      global.workspaceManager.get_active_workspace_index()
+    ) {
       this.checked = true;
     }
 
@@ -123,8 +152,13 @@ class WorkspaceIndicator extends St.Button {
   }
 
   override vfunc_clicked(clicked_button: number): void {
-    const workspace = global.workspaceManager.get_workspace_by_index(this._workspaceNumber);
-    if (global.workspaceManager.get_active_workspace_index() === this._workspaceNumber) {
+    const workspace = global.workspaceManager.get_workspace_by_index(
+      this._workspaceNumber,
+    );
+    if (
+      global.workspaceManager.get_active_workspace_index() ===
+      this._workspaceNumber
+    ) {
       // toggle the overview if the workspace is already active
       Main.overview.toggle();
     }

@@ -28,13 +28,79 @@
            <default><![CDATA[['<Super><Shift>j']]]></default>
             <summary>Keybinding to move the window to the left.</summary>
        </key>
-       <key name="switch-to-workspace-by-super-number" type="b">
-           <default>true</default>
-           <summary>Switch to workspace by pressing Super + number.</summary>
-         </key>
-        <key name="switch-workspace-by-super-shift-number" type="b">
-           <default>true</default>
-           <summary>Switch the workspace of active window by pressing Super + Shift + number.</summary>
-         </key>
+
+         <key name="switch-to-workspace-1" type="as">
+           <default><![CDATA[['<Super>1']]]></default>
+           <summary>Keybinding to switch to workspace 1.</summary>
+        </key>
+        <key name="switch-to-workspace-2" type="as">
+           <default><![CDATA[['<Super>2']]]></default>
+           <summary>Keybinding to switch to workspace 2.</summary>
+        </key>
+        <key name="switch-to-workspace-3" type="as">
+           <default><![CDATA[['<Super>3']]]></default>
+           <summary>Keybinding to switch to workspace 3.</summary>
+        </key>
+        <key name="switch-to-workspace-4" type="as">
+           <default><![CDATA[['<Super>4']]]></default>
+           <summary>Keybinding to switch to workspace 4.</summary>
+        </key>
+        <key name="switch-to-workspace-5" type="as">
+           <default><![CDATA[['<Super>5']]]></default>
+           <summary>Keybinding to switch to workspace 5.</summary>
+        </key>
+        <key name="switch-to-workspace-6" type="as">
+           <default><![CDATA[['<Super>6']]]></default>
+           <summary>Keybinding to switch to workspace 6.</summary>
+        </key>
+        <key name="switch-to-workspace-7" type="as">
+           <default><![CDATA[['<Super>7']]]></default>
+           <summary>Keybinding to switch to workspace 7.</summary>
+        </key>
+        <key name="switch-to-workspace-8" type="as">
+           <default><![CDATA[['<Super>8']]]></default>
+           <summary>Keybinding to switch to workspace 8.</summary>
+        </key>
+        <key name="switch-to-workspace-9" type="as">
+           <default><![CDATA[['<Super>9']]]></default>
+           <summary>Keybinding to switch to workspace 9.</summary>
+        </key>
+
+        <key name="move-to-workspace-1" type="as">
+           <default><![CDATA[['<Super><Shift>1']]]></default>
+           <summary>Keybinding to move the active window to workspace 1.</summary>
+        </key>
+        <key name="move-to-workspace-2" type="as">
+           <default><![CDATA[['<Super><Shift>2']]]></default>
+           <summary>Keybinding to move the active window to workspace 2.</summary>
+        </key>
+        <key name="move-to-workspace-3" type="as">
+           <default><![CDATA[['<Super><Shift>3']]]></default>
+           <summary>Keybinding to move the active window to workspace 3.</summary>
+        </key>
+        <key name="move-to-workspace-4" type="as">
+           <default><![CDATA[['<Super><Shift>4']]]></default>
+           <summary>Keybinding to move the active window to workspace 4.</summary>
+        </key>
+        <key name="move-to-workspace-5" type="as">
+           <default><![CDATA[['<Super><Shift>5']]]></default>
+           <summary>Keybinding to move the active window to workspace 5.</summary>
+        </key>
+        <key name="move-to-workspace-6" type="as">
+           <default><![CDATA[['<Super><Shift>6']]]></default>
+           <summary>Keybinding to move the active window to workspace 6.</summary>
+        </key>
+        <key name="move-to-workspace-7" type="as">
+           <default><![CDATA[['<Super><Shift>7']]]></default>
+           <summary>Keybinding to move the active window to workspace 7.</summary>
+        </key>
+        <key name="move-to-workspace-8" type="as">
+           <default><![CDATA[['<Super><Shift>8']]]></default>
+           <summary>Keybinding to move the active window to workspace 8.</summary>
+        </key>
+        <key name="move-to-workspace-9" type="as">
+           <default><![CDATA[['<Super><Shift>9']]]></default>
+           <summary>Keybinding to move the active window to workspace 9.</summary>
+        </key>
     </schema>
 </schemalist>
