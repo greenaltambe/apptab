@@ -19,6 +19,9 @@ export default class WorkspaceBar extends PanelMenu.Button {
     super(0.5, "workspace-bar", true); // true = no popup menu
     this._settings = settings;
     this.uuid = uuid;
+    this.trackHover = false;
+    this.canFocus = false;
+    this.reactive = false;
 
     // disable gnome workspace indicator
     const activities = Main.panel.statusArea.activities;
@@ -143,7 +146,7 @@ class WorkspaceIndicator extends St.Button {
   constructor(workspaceNumber: number) {
     super({
       name: "workspace-indicator",
-      styleClass: "panel-button workspace-indicator",
+      styleClass: "workspace-indicator",
       reactive: true, // this allows the button to be clicked
     });
 
@@ -156,7 +159,15 @@ class WorkspaceIndicator extends St.Button {
       this.checked = true;
     }
 
-    this.set_label((this._workspaceNumber + 1).toString());
+    if (
+      this._workspaceNumber + 1 === global.workspaceManager.nWorkspaces &&
+      this._workspaceNumber !=
+        global.workspaceManager.get_active_workspace_index()
+    ) {
+      this.set_label(`+`);
+    } else {
+      this.set_label((this._workspaceNumber + 1).toString());
+    }
   }
 
   override destroy(): void {
