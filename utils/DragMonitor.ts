@@ -10,7 +10,7 @@ const HOVER_ACTIVATE_DELAY_MS = 500;
 // While something is being dragged, hovering a panel button for a moment
 // activates its window, so the item can be dropped into it.
 export class DragMonitor {
-  private _hovered: Meta.Window | null = null; // window that is currently being hovered over
+  private _hovered: WindowButton | null = null; // window that is currently being hovered over
   private _timeoutId = 0; // id of the timeout that will be used to activate the window after a delay
   private _signalIds: number[] = []; // signal ids for the drag-begin and drag-end signals, so we can disconnect them when the monitor is destroyed
   private _monitor = {
@@ -40,26 +40,30 @@ export class DragMonitor {
   }
 
   // Walk up from the actor under the pointer to the WindowButton, if any
-  private _windowUnder(actor: Clutter.Actor | null): Meta.Window | null {
-    while (actor && !(actor instanceof WindowButton)) actor = actor.get_parent();
-    return actor ? actor.window : null;
+  private _windowUnder(actor: Clutter.Actor | null): WindowButton | null {
+    while (actor && !(actor instanceof WindowButton))
+      actor = actor.get_parent();
+    return actor;
   }
 
   // Restart the timer only when the hovered window changes
-  private _onHover(window: Meta.Window | null) {
-    if (window === this._hovered) return;
-    this._hovered = window;
+  private _onHover(button: WindowButton | null) {
+    if (button === null) return;
 
+    this._hovered?.remove_style_pseudo_class("hover");
     if (this._timeoutId) GLib.source_remove(this._timeoutId);
     this._timeoutId = 0;
-    if (!window) return;
 
+    this._hovered = button;
+    if (!button) return;
+
+    button.add_style_pseudo_class("hover");
     this._timeoutId = GLib.timeout_add(
       GLib.PRIORITY_DEFAULT,
       HOVER_ACTIVATE_DELAY_MS,
       () => {
         this._timeoutId = 0;
-        window.activate(global.get_current_time());
+        button.window.activate(global.get_current_time());
         return GLib.SOURCE_REMOVE;
       },
     );

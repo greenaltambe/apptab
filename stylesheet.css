@@ -1,5 +1,5 @@
 .app-tab-window-content {
-    spacing: 6px; /* gap between the icon and the title */
+    margin: 4px;
 }
 
 .workspace-indicator {
